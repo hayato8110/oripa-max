@@ -2623,7 +2623,8 @@ async function openPackDetail(packId){
 
   // フッター：価格・残り
   const soldOut=pack.force_soldout||pack.remaining<=0;
-  const pct=pack.total_slots>0?Math.max(2,(pack.remaining/pack.total_slots)*100):0;
+    const remShow=soldOut?0:(pack.remaining||0);
+  const pct=pack.total_slots>0?Math.max(2,(remShow/pack.total_slots)*100):0;
   const barClass=pct<20?'danger':pct<40?'warn':'';
   document.getElementById('pd-footer-info').style.justifyContent=pack.is_daily_limit?'center':'space-between';
   document.getElementById('pd-footer-info').style.textAlign=pack.is_daily_limit?'center':'';
@@ -2636,7 +2637,7 @@ async function openPackDetail(packId){
     </div>
     <div style="text-align:right">
       ${(pack.show_remaining===false||pack.is_new_user_only||pack.is_daily_limit)?'':
-        `<div style="font-size:.85rem;font-weight:900;color:var(--text)">残り<b style="font-size:1rem;color:var(--text)">${(pack.remaining||0).toLocaleString()}</b><span style="color:var(--text);font-size:.85rem;font-weight:900">/${(pack.total_slots||0).toLocaleString()}口</span></div>
+        `<div style="font-size:.85rem;font-weight:900;color:var(--text)">残り<b style="font-size:1rem;color:var(--text)">${remShow.toLocaleString()}</b><span style="color:var(--text);font-size:.85rem;font-weight:900">/${(pack.total_slots||0).toLocaleString()}口</span></div>
       <div class="progress-bg" style="margin:4px 0 0;width:120px"><div class="progress-fill ${barClass}" style="width:${pct}%"></div></div>`
       }
     </div>`;
