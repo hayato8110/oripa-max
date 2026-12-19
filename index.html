@@ -2914,7 +2914,7 @@ function renderItemsPage(tab){
                 ${statusBadge||''}
               </div>
                             ${trackingHtml}
-              ${r.prize.tier_label==='JamJamFruit'&&r.sessionId?`<button onclick="event.stopPropagation();location.href='/jar.html?replay=${r.sessionId}'" style="align-self:flex-start;padding:6px 12px;border-radius:8px;background:#fff;border:1.5px solid #7c3aed;color:#7c3aed;font-size:.72rem;font-weight:900;cursor:pointer">▶ 演出を見る</button>`:''}
+              ${({'JamJamFruit':'/jar.html','FRUIT MAX':'/cluster.html','MonstoonZ':'/react.html','MINE MAX':'/mine.html','ボムブラスト':'/bomb.html'})[r.prize.tier_label]&&r.sessionId?`<button onclick="event.stopPropagation();location.href='${({'JamJamFruit':'/jar.html','FRUIT MAX':'/cluster.html','MonstoonZ':'/react.html','MINE MAX':'/mine.html','ボムブラスト':'/bomb.html'})[r.prize.tier_label]}?replay=${r.sessionId}'" style="align-self:flex-start;padding:6px 12px;border-radius:8px;background:#fff;border:1.5px solid #7c3aed;color:#7c3aed;font-size:.72rem;font-weight:900;cursor:pointer">▶ 演出を見る</button>`:''}
               ${itemsTab==='waiting'&&r.shipReqId&&!r.cancelLocked?`<button onclick="cancelShippingRequest('${r.shipReqId}')" style="margin-top:4px;padding:7px 12px;border-radius:8px;background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-size:.72rem;font-weight:900;cursor:pointer">発送をキャンセル</button>`:''}
               ${itemsTab==='unselected'&&exType==='ship_only'?`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:.62rem;color:var(--primary);font-weight:900">📦 発送専用</span></div>${convertCoin>0?`<div style="font-size:.88rem;color:#1a1a1a;font-weight:900;display:flex;align-items:center;gap:3px"><img src="/coin-max.png" width="24" height="24" style="vertical-align:middle;flex-shrink:0;margin-right:2px" alt="coin"> ${convertCoin.toLocaleString()}コイン</div>`:''}`:''} 
               ${itemsTab==='unselected'&&showShip?`<div style="display:flex;gap:6px;margin-top:4px">
@@ -3320,8 +3320,8 @@ function renderMyPage(){
   }
   content.innerHTML=`
     <div class="mp-user-card" style="position:relative">
-      <button onclick="openEditUsername()" style="position:absolute;top:10px;right:10px;background:rgba(0,0,0,.06);border:none;border-radius:6px;padding:3px 10px;color:rgba(26,26,26,.6);font-size:.7rem;cursor:pointer;z-index:2">編集</button>
-      <div style="display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1.5px solid rgba(0,0,0,.08);margin-bottom:14px;position:relative;z-index:1">
+      <button onclick="openEditUsername()" style="position:absolute;top:30px;right:30px;background:rgba(0,0,0,.06);border:none;border-radius:6px;padding:3px 10px;color:rgba(26,26,26,.6);font-size:.7rem;cursor:pointer;z-index:2">編集</button>
+      <div style="display:flex;align-items:center;gap:14px;padding:12px 14px;border:1.5px solid #b0b0b0;border-radius:12px;background:#fafafa;margin-bottom:14px;position:relative;z-index:1">
         <div class="mp-avatar" style="display:flex;align-items:center;justify-content:center;color:rgba(26,26,26,.6);flex-shrink:0"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
         <div class="mp-username" style="border-bottom:none;padding-bottom:0">${escapeHtml(state.user.username)}</div>
       </div>
